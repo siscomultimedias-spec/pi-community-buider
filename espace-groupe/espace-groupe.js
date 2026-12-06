@@ -297,9 +297,15 @@ async function loadMessages() {
 
         const result = await response.json();
 
-        if (!response.ok) {
-            throw new Error(result.error || "Erreur de chargement.");
-        }
+if (!response.ok) {
+    console.error("Erreur détaillée du serveur :", result);
+
+    throw new Error(
+        (result.error || "Erreur de chargement.") +
+        " | HTTP : " + response.status +
+        " | Détail : " + (result.details || "Non fourni")
+    );
+}
 
         const messages = result.messages || [];
 
@@ -405,11 +411,15 @@ document.getElementById("sendMessageButton")
 
             const result = await response.json();
 
-            if (!response.ok) {
-                throw new Error(
-                    result.error || "Échec de l'envoi."
-                );
-            }
+if (!response.ok) {
+    console.error("Erreur détaillée du serveur :", result);
+
+    throw new Error(
+        (result.error || "Échec de l'envoi.") +
+        " | HTTP : " + response.status +
+        " | Détail : " + (result.details || "Non fourni")
+    );
+}
 
             input.value = "";
 
