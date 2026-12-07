@@ -82,10 +82,19 @@ exports.handler = async (event) => {
     });
 
     if (!userResponse.ok) {
-      return response(500, {
-        error: "Erreur de vérification utilisateur"
-      });
-    }
+  const errorDetails = await userResponse.text();
+
+  console.error("Erreur Supabase utilisateurs :", {
+    status: userResponse.status,
+    details: errorDetails
+  });
+
+  return response(500, {
+    error: "Erreur de vérification utilisateur",
+    status: userResponse.status,
+    details: errorDetails
+  });
+}
 
     const users = await userResponse.json();
 
