@@ -1,5 +1,5 @@
 const piLoginButton = document.getElementById("piLoginButton");
-const visitorLoginButton = document.getElementById("visitorLoginButton");
+
 /* INITIALISATION PI NETWORK */
 
 Pi.init({
@@ -23,7 +23,7 @@ piLoginButton.addEventListener("click", async function () {
         );
 
 console.log("Utilisateur Pi :", auth.user);
-console.log("Access Token :", auth.accessToken);
+
 
 // Mémoriser le Pioneer connecté
 localStorage.setItem("pi_username", auth.user.username);
@@ -92,10 +92,3 @@ alert(
 
 
 
-/* CONNEXION NON-PIONNIER */
-
-visitorLoginButton.addEventListener("click", function () {
-
-    alert("La connexion des membres invités sera activée prochainement.");
-
-});
