@@ -1,0 +1,9 @@
+{
+  "name": "pi-community-builder",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "pi-backend": "0.1.3",
+    "@supabase/supabase-js": "^2.0.0"
+  }
+}
