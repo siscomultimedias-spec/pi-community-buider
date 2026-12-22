@@ -46,6 +46,7 @@ if (!verification.ok || !identite.success) {
 }
 
 console.log("UID Pi vérifié par le serveur :", identite.uid);
+        localStorage.setItem("pi_uid", identite.uid);
 console.log("Username vérifié :", identite.username);
 // Mémoriser le Pioneer connecté
 localStorage.setItem("pi_username", auth.user.username);
