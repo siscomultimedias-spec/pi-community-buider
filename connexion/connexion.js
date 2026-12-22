@@ -24,7 +24,7 @@ piLoginButton.addEventListener("click", async function () {
 
 console.log("Utilisateur Pi :", auth.user);
 
-
+console.log("UID Pi de l'utilisateur :", auth.user.uid);
 // Mémoriser le Pioneer connecté
 localStorage.setItem("pi_username", auth.user.username);
 
