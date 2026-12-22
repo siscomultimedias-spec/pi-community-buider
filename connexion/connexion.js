@@ -25,6 +25,28 @@ piLoginButton.addEventListener("click", async function () {
 console.log("Utilisateur Pi :", auth.user);
 
 console.log("UID Pi de l'utilisateur :", auth.user.uid);
+        
+        const verification = await fetch(
+    "/.netlify/functions/pi-identite",
+    {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            accessToken: auth.accessToken
+        })
+    }
+);
+
+const identite = await verification.json();
+
+if (!verification.ok || !identite.success) {
+    throw new Error("Impossible de vérifier votre identité Pi.");
+}
+
+console.log("UID Pi vérifié par le serveur :", identite.uid);
+console.log("Username vérifié :", identite.username);
 // Mémoriser le Pioneer connecté
 localStorage.setItem("pi_username", auth.user.username);
 
